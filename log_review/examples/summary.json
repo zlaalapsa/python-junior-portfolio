@@ -1,0 +1,21 @@
+{
+  "lines": 12,
+  "invalid": 2,
+  "first_invalid_lines": [
+    7,
+    10
+  ],
+  "service": null,
+  "selected": 10,
+  "errors": 5,
+  "by_service": {
+    "payments": 3,
+    "orders": 1,
+    "report": 1
+  },
+  "by_code": {
+    "DB_TIMEOUT": 3,
+    "CSV_HEADER": 1,
+    "DATA_MISSING": 1
+  }
+}
