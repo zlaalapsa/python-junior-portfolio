@@ -1,0 +1,26 @@
+{
+  "day": "2026-12-24",
+  "input_rows": 14,
+  "paid_orders": 9,
+  "revenue_rub": "2245.00",
+  "by_cafe": {
+    "Вокзал": {
+      "orders": 3,
+      "revenue_rub": "745.00"
+    },
+    "Маяк": {
+      "orders": 3,
+      "revenue_rub": "645.00"
+    },
+    "Парк": {
+      "orders": 3,
+      "revenue_rub": "855.00"
+    }
+  },
+  "skipped": {
+    "cancelled": 1,
+    "duplicate": 1,
+    "invalid_amount": 2,
+    "refunded": 1
+  }
+}
