@@ -1,20 +1,28 @@
 {
   "day": "2026-12-24",
   "input_rows": 14,
+  "valid_orders": 11,
   "paid_orders": 9,
+  "cancelled_pct": "9.09",
+  "leaders": [
+    "Парк"
+  ],
   "revenue_rub": "2245.00",
   "by_cafe": {
     "Вокзал": {
       "orders": 3,
-      "revenue_rub": "745.00"
+      "revenue_rub": "745.00",
+      "average_rub": "248.33"
     },
     "Маяк": {
       "orders": 3,
-      "revenue_rub": "645.00"
+      "revenue_rub": "645.00",
+      "average_rub": "215.00"
     },
     "Парк": {
       "orders": 3,
-      "revenue_rub": "855.00"
+      "revenue_rub": "855.00",
+      "average_rub": "285.00"
     }
   },
   "skipped": {

@@ -46,8 +46,14 @@ def kopecks(value: str) -> int:
     return amount
 
 
-def rubles(value: int) -> str:
+def two_decimals(value: int) -> str:
     return f"{value // 100}.{value % 100:02d}"
+
+
+def rounded_ratio(numerator: int, denominator: int) -> int:
+    """Округление до целого вверх при равенстве половине."""
+    whole, remainder = divmod(numerator, denominator)
+    return whole + int(2 * remainder >= denominator)
 
 
 def summarize(orders: list[dict], day: str) -> dict:
@@ -65,23 +71,35 @@ def summarize(orders: list[dict], day: str) -> dict:
             skipped["duplicate"] += 1
             continue
         seen[key] = row
-        if status != "paid":
-            skipped[status] += 1
-            continue
         try:
             amount = kopecks(row["amount"])
         except ValueError:
             skipped["invalid_amount"] += 1
             continue
+        if status != "paid":
+            skipped[status] += 1
+            continue
         counts[cafe] += 1
         amounts[cafe] += amount
+    paid = sum(counts.values())
+    valid = paid + skipped["cancelled"] + skipped["refunded"]
+    # 100 процентов равны 10 000 сотым долям процента.
+    cancellation = rounded_ratio(skipped["cancelled"] * 10_000, valid) if valid else None
+    best = max(amounts.values(), default=0)
     return {
         "day": date.fromisoformat(day).isoformat(),
         "input_rows": len(orders),
-        "paid_orders": sum(counts.values()),
-        "revenue_rub": rubles(sum(amounts.values())),
+        "valid_orders": valid,
+        "paid_orders": paid,
+        "cancelled_pct": two_decimals(cancellation) if cancellation is not None else None,
+        "leaders": sorted(name for name, value in amounts.items() if value == best),
+        "revenue_rub": two_decimals(sum(amounts.values())),
         "by_cafe": {
-            name: {"orders": counts[name], "revenue_rub": rubles(amounts[name])}
+            name: {
+                "orders": counts[name],
+                "revenue_rub": two_decimals(amounts[name]),
+                "average_rub": two_decimals(rounded_ratio(amounts[name], counts[name])),
+            }
             for name in sorted(counts)
         },
         "skipped": dict(sorted(skipped.items())),

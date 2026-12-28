@@ -22,8 +22,14 @@ def main():
         parser.error(str(exc))
     print(f"{report['day']} | Оплачено: {report['paid_orders']} из {report['input_rows']}")
     print(f"Выручка: {report['revenue_rub']} руб.")
+    print("Лидер по выручке:", ", ".join(report["leaders"]) or "нет продаж")
+    pct = report["cancelled_pct"]
+    print("Доля отмен:", f"{pct}%" if pct is not None else "нет данных")
     for cafe, totals in report["by_cafe"].items():
-        print(f"  {cafe}: {totals['orders']} зак., {totals['revenue_rub']} руб.")
+        print(
+            f"  {cafe} | заказов: {totals['orders']} | выручка: {totals['revenue_rub']} руб."
+            f" | средний чек: {totals['average_rub']} руб."
+        )
     print(f"Отчёт: {path}")
 
 
