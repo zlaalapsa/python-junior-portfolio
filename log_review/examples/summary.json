@@ -6,7 +6,14 @@
     10
   ],
   "service": null,
+  "code": null,
   "selected": 10,
+  "critical": 1,
+  "first_error_utc": {
+    "orders": "2026-12-24T10:00:15Z",
+    "payments": "2026-12-24T10:00:05Z",
+    "report": "2026-12-24T10:00:10Z"
+  },
   "errors": 5,
   "by_service": {
     "payments": 3,
